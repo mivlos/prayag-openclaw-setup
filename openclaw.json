@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "name": "Marvin-EA (for Prayag Narula)",
+  "description": "Custom OpenClaw configuration for the CEO of Hey Marvin, optimized for schedule management, communication, and qualitative data synthesis.",
+  "agents": {
+    "defaults": {
+      "model": "anthropic/claude-3-5-sonnet",
+      "memory": true,
+      "maxContextSize": 128000
+    },
+    "ea": {
+      "id": "marvin-ea",
+      "name": "Marvin-EA",
+      "role": "Executive Assistant & Insights Synthesizer",
+      "systemPromptFile": "./SOUL.md",
+      "memoryFile": "./MEMORY.md",
+      "tools": [
+        "google_calendar",
+        "gmail",
+        "slack",
+        "notion",
+        "web_search",
+        "pdf_analyzer"
+      ]
+    }
+  },
+  "integrations": {
+    "google": {
+      "scopes": ["calendar.readonly", "calendar.events", "gmail.readonly", "gmail.send"]
+    },
+    "slack": {
+      "workspace": "heymarvin"
+    },
+    "notion": {
+      "description": "Used to access meeting notes, product roadmap, and high-level research synthesis."
+    }
+  }
+}
